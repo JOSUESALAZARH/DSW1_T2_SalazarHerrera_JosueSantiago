@@ -1,0 +1,141 @@
+﻿@model DSW1_T2_SalazarHerrera_JosueSantiago.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<div class="container py-4">
+
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 800px;">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Detalle del vehículo</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold">
+                @Model.Marca @Model.Modelo
+            </h3>
+
+            <p class="text-muted">
+                Información general del vehículo
+            </p>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Placa</dt>
+                <dd class="col-sm-8">@Model.Placa</dd>
+
+                <dt class="col-sm-4">Marca</dt>
+                <dd class="col-sm-8">@Model.Marca</dd>
+
+                <dt class="col-sm-4">Modelo</dt>
+                <dd class="col-sm-8">@Model.Modelo</dd>
+
+                <dt class="col-sm-4">Año</dt>
+                <dd class="col-sm-8">@Model.Anio</dd>
+
+                <dt class="col-sm-4">Precio</dt>
+                <dd class="col-sm-8">
+                    S/ @Model.Precio.ToString("N2")
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">
+
+                    @if (Model.Estado == "Disponible")
+                    {
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+                    }
+                    else if (Model.Estado == "Reservado")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Reservado
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Mantenimiento
+                        </span>
+                    }
+
+                </dd>
+            </dl>
+
+            <hr />
+
+            @if (Model.Estado == "Disponible")
+            {
+                <div class="alert alert-success">
+                    Este vehículo se encuentra disponible para reservar.
+                </div>
+            }
+            else if (Model.Estado == "Reservado")
+            {
+                <div class="alert alert-warning">
+                    Este vehículo tiene una reserva activa.
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-secondary">
+                    Este vehículo se encuentra en mantenimiento
+                    y no puede reservarse.
+                </div>
+            }
+
+            <div class="d-flex flex-wrap gap-2">
+
+                @if (Model.Estado == "Disponible")
+                {
+                    <form asp-action="Reservar"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          onsubmit="return confirm('¿Desea reservar este vehículo?');">
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Reservar vehículo
+                        </button>
+                    </form>
+                }
+
+                @if (Model.Estado == "Reservado")
+                {
+                    <form asp-action="FinalizarReserva"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          onsubmit="return confirm('¿Desea finalizar esta reserva?');">
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Finalizar reserva
+                        </button>
+                    </form>
+                }
+
+                <a asp-action="Editar"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+                    Editar
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Volver al listado
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,109 @@
+﻿@model DSW1_T2_SalazarHerrera_JosueSantiago.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Registrar vehículo";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 800px;">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Registrar vehículo</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-action="Crear" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Placa"
+                               class="form-label"></label>
+                        <input asp-for="Placa"
+                               class="form-control"
+                               placeholder="ABC-123" />
+                        <span asp-validation-for="Placa"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Marca"
+                               class="form-label"></label>
+                        <input asp-for="Marca"
+                               class="form-control" />
+                        <span asp-validation-for="Marca"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Modelo"
+                               class="form-label"></label>
+                        <input asp-for="Modelo"
+                               class="form-control" />
+                        <span asp-validation-for="Modelo"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Anio"
+                               class="form-label"></label>
+                        <input asp-for="Anio" type="number"
+                               min="1900"
+                               max="@(DateTime.Now.Year + 1)"
+                               class="form-control" />
+                        <span asp-validation-for="Anio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Precio"
+                               class="form-label"></label>
+                        <input asp-for="Precio" type="number"
+                               step="0.01" min="0.01"
+                               max="99999999.99"
+                               class="form-control" />
+                        <span asp-validation-for="Precio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Estado"
+                               class="form-label"></label>
+                        <select asp-for="Estado"
+                                class="form-select">
+                            <option value="">Seleccione un estado</option>
+                            <option value="Disponible">Disponible</option>
+                            <option value="Reservado">Reservado</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+                        <span asp-validation-for="Estado"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar vehículo
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
